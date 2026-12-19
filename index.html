@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909"><title>MT Movie</title>
+<style>
+:root{--gold:#e7bd58;--bg:#090909;--panel:#171717}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{padding:16px 5%;border-bottom:1px solid #292929;position:sticky;top:0;background:#090909ee}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}.logo span{color:#fff}
+.hero{padding:65px 5%;background:radial-gradient(ellipse at 80% 10%,#72501e55,transparent 40%),linear-gradient(120deg,#1b160c,#090909)}
+h1{font-size:clamp(32px,6vw,56px);margin:0 0 12px}.gold{color:var(--gold)}.hero p{color:#c7c7c7;line-height:1.7;max-width:650px}
+main{max-width:1150px;margin:auto;padding:35px 5%}.search{width:100%;max-width:600px;padding:14px;border:1px solid #444;border-radius:9px;background:#191919;color:white;font-size:16px}
+h2{font-size:23px;margin:28px 0 16px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chip{border:1px solid #444;background:#1b1b1b;color:#ddd;padding:8px 13px;border-radius:30px;cursor:pointer}.chip.active{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid #292929;border-radius:12px;overflow:hidden}.poster{height:195px;background:linear-gradient(145deg,#493719,#171717);display:grid;place-items:center;text-align:center;padding:12px;color:#f1d28d;font-weight:bold;font-size:19px}.body{padding:12px}.body h3{margin:0 0 7px;font-size:15px}.meta{color:#aaa;font-size:12px}.details{margin-top:10px;color:#ccc;font-size:13px;line-height:1.5}.empty{grid-column:1/-1;color:#aaa;padding:25px;border:1px dashed #444;border-radius:10px;text-align:center}
+.note{margin-top:35px;background:#151515;border:1px solid #333;border-radius:12px;padding:18px;color:#bbb;line-height:1.7}footer{border-top:1px solid #292929;padding:24px 5%;color:#888;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:175px}}
+@media(max-width:580px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:155px;font-size:16px}.hero{padding:48px 5%}}
+</style></head>
+<body>
+<header><div class="logo">MT <span>Movie</span></div></header>
+<section class="hero"><h1>আপনার বিনোদনের <span class="gold">নতুন ঠিকানা</span></h1><p>মুভির তথ্য, পোস্টার ও ট্রেলার খুঁজে নিন এক জায়গায়। আপনার পছন্দের সিনেমা আবিষ্কার করুন সহজেই।</p><input class="search" id="search" placeholder="মুভির নাম লিখে খুঁজুন..." oninput="render()"></section>
+<main><h2>মুভি লাইব্রেরি</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
+<div class="note"><b style="color:var(--gold)">MT Movie সম্পর্কে</b><br>এটি মুভির তথ্য ও ট্রেলার ক্যাটালগের প্রাথমিক সংস্করণ। এখানে কেবল অনুমোদিত ট্রেলার, নিজস্ব/লাইসেন্সকৃত কনটেন্ট এবং বৈধ স্ট্রিমিং বা ডাউনলোড উৎসের লিংক প্রকাশ করা হবে। নিরাপদ অ্যাডমিন প্যানেল ও অনলাইন ডেটাবেস পরবর্তী ধাপে যুক্ত হবে।</div>
+</main><footer>© <span id="year"></span> MT Movie</footer>
+<script>
+const movies=[
+ {title:"বাংলা সিনেমা",cat:"বাংলা",meta:"ক্যাটাগরি",desc:"এই ক্যাটাগরিতে অনুমোদিত বাংলা মুভির তথ্য যোগ করা হবে।"},
+ {title:"হিন্দি সিনেমা",cat:"হিন্দি",meta:"ক্যাটাগরি",desc:"এই ক্যাটাগরিতে অনুমোদিত হিন্দি মুভির তথ্য যোগ করা হবে।"},
+ {title:"ইংরেজি সিনেমা",cat:"ইংরেজি",meta:"ক্যাটাগরি",desc:"এই ক্যাটাগরিতে অনুমোদিত ইংরেজি মুভির তথ্য যোগ করা হবে।"},
+ {title:"তামিল সিনেমা",cat:"তামিল",meta:"ক্যাটাগরি",desc:"এই ক্যাটাগরিতে অনুমোদিত তামিল মুভির তথ্য যোগ করা হবে।"}
+];let active="সব";
+function render(){let q=document.getElementById("search").value.toLowerCase();let cats=["সব",...movies.map(x=>x.cat)];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="chip ${active===c?'active':''}" onclick="active='${c}';render()">${c}</button>`).join("");let arr=movies.filter(m=>(active==="সব"||m.cat===active)&&m.title.toLowerCase().includes(q));document.getElementById("grid").innerHTML=arr.length?arr.map(m=>`<article class="card"><div class="poster">${m.title}</div><div class="body"><h3>${m.title}</h3><div class="meta">${m.cat} · ${m.meta}</div><div class="details">${m.desc}</div></div></article>`).join(""):'<div class="empty">কোনো ফলাফল পাওয়া যায়নি।</div>'}
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script></body></html>
